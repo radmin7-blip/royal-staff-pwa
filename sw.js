@@ -1,4 +1,4 @@
-const CACHE_NAME = "royal-staff-v5";
+const CACHE_NAME = "royal-staff-v6";
 const ASSETS = [
   "./",
   "./index.html",
