@@ -1,1 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5e2d88" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Royal Assembly — Staff Pass</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5fb; --surface: #ffffff; --subtle: #faf8fd;
+      --plum-dark: #180b29; --purple: #5e2d88; --purple-dark: #482069;
+      --purple-mid: #743aa6; --purple-soft: #f2ebfa;
+      --gold: #c9ae4e; --gold-bright: #dfc463; --gold-soft: #fdf9ea;
+      --border: #e7e0f0; --text: #1a0e29; --muted: #675b7a;
+      --emerald-bg: #ecfdf5; --emerald-text: #047857;
+      --amber-bg: #fffbeb; --amber-text: #b45309;
+      --rose-bg: #fff1f2; --rose-text: #be123c;
+      --radius: 16px;
+      --shadow: 0 12px 26px -8px rgba(45, 18, 75, 0.1), 0 4px 10px -2px rgba(24, 11, 41, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+    .site-header { background: rgba(255,255,255,0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 960px; margin: 0 auto; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-circle { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+    .logo-circle img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .brand-name { font-size: 14.5px; font-weight: 700; }
+    .brand-tag { font-size: 11.5px; color: var(--muted); }
+    .window-pill { font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--purple-soft); color: var(--purple); }
+    .window-pill.late { background: var(--gold-soft); color: #8c6d12; }
+    .window-pill.closed { background: var(--rose-bg); color: var(--rose-text); }
+    .container { max-width: 960px; margin: 0 auto; padding: 22px 18px 48px; }
+    .lookup-card { background: linear-gradient(125deg, var(--plum-dark) 0%, var(--purple-dark) 52%, var(--purple) 100%); color: #fff; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; border-bottom: 3px solid var(--gold); }
+    .lookup-card h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+    .lookup-card p { margin: 0 0 18px; font-size: 13.5px; color: #ede2fa; }
+    .lookup-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .lookup-input { flex: 1; min-width: 210px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(223,196,99,0.45); font-size: 14px; outline: none; }
+    .btn { font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 11px 18px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-gold { background: var(--gold); color: var(--plum-dark); font-weight: 700; }
+    .btn-primary { background: linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .profile-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .mini-stat { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .mini-stat-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .mini-stat-val { font-size: 20px; font-weight: 800; color: var(--purple); margin-top: 4px; }
+    .qr-frame { width: 200px; height: 200px; margin: 12px auto; padding: 10px; border: 2px solid var(--gold); border-radius: 14px; background: #fff; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .loader-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 20px; text-align: center; margin-bottom: 18px; }
+    .loader-thumb-wrap { width: 76px; height: 76px; margin: 0 auto 12px; position: relative; display: grid; place-items: center; }
+    .loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ece3f7; border-top-color: var(--purple); border-right-color: var(--gold); animation: spin 0.9s linear infinite; }
+    .loader-thumb { width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); overflow: hidden; display: grid; place-items: center; }
+    .loader-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .alert-box { background: #fff; border: 1px solid var(--rose-text); color: var(--rose-text); padding: 14px 16px; border-radius: 12px; font-size: 13.5px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); }
+    td { padding: 11px 10px; border-bottom: 1px solid #f1ecf7; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .badge-ontime { background: var(--emerald-bg); color: var(--emerald-text); }
+    .badge-late { background: var(--amber-bg); color: var(--amber-text); }
+    @media (max-width: 780px) { .profile-grid { grid-template-columns: 1fr; } .mini-stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-circle"><img src="https://lh3.googleusercontent.com/d/1OC3tRrK3e4o6FGhTJEYttGxOyjozqcXd=w400" alt="Royal Assembly" /></div>
+        <div>
+          <div class="brand-name">Royal Assembly Ministries International</div>
+          <div id="todayDateLabel" class="brand-tag">Staff Attendance Pass</div>
+        </div>
+      </div>
+      <div id="windowPill" class="window-pill">Checking window...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="lookup-card">
+      <h1>Staff Check-In &amp; QR Pass</h1>
+      <p>Enter your Staff ID (e.g., JD-001) or registered email address to view your QR pass and today's attendance.</p>
+      <form class="lookup-form" onsubmit="handleLookup(event)">
+        <input id="lookupInput" type="text" class="lookup-input" placeholder="Staff ID or email..." required />
+        <button id="lookupBtn" type="submit" class="btn btn-gold">Find My Pass</button>
+      </form>
+    </section>
+
+    <div id="portalLoader" class="loader-box">
+      <div class="loader-thumb-wrap">
+        <div class="loader-ring"></div>
+        <div class="loader-thumb"><img src="https://lh3.googleusercontent.com/d/1OC3tRrK3e4o6FGhTJEYttGxOyjozqcXd=w400" alt="Loading" /></div>
+      </div>
+      <div id="loaderText" style="font-size:13px;color:var(--muted);">Connecting to Royal Assembly...</div>
+    </div>
+
+    <div id="alertBox" class="alert-box hidden"></div>
+
+    <section id="profileSection" class="hidden">
+      <div class="profile-grid">
+        <div class="card">
+          <h2 id="staffName" style="margin:0 0 6px;"></h2>
+          <div id="staffIdChip" class="mono" style="display:inline-block;padding:4px 10px;border-radius:8px;background:var(--purple-soft);color:var(--purple);font-weight:700;font-size:12.5px;"></div>
+          <div id="todayStatusText" style="margin-top:12px;font-size:13.5px;color:var(--muted);"></div>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="mini-stat-label">Sessions</div><div id="statSessions" class="mini-stat-val mono">0</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">Lates</div><div id="statLates" class="mini-stat-val mono" style="color:#b45309;">0</div></div>
+            <div class="mini-stat"><div class="mini-stat-label">Last Seen</div><div id="statLast" class="mini-stat-val" style="font-size:14px;">Never</div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a id="checkInLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Open Check-In Form</a>
+            <a id="lateLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Late Form</a>
+          </div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <h3 style="margin:0 0 4px;">Personal QR Code</h3>
+          <div class="qr-frame"><img id="qrImg" src="" alt="QR Code" /></div>
+          <button type="button" class="btn btn-outline" style="width:100%;" onclick="copyLink()">Copy Pre-Filled Link</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;">Recent Check-In History</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbx3CSJJP0FbxF4yBlKD54iYw3bfkaFECVSqyfSOAj43oR7GsBc-mEoTkccUJHFe8VcyYw/exec";
+    let currentLink = "";
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function applyWindowInfo(info, todayLabel) {
+      if (todayLabel) document.getElementById("todayDateLabel").textContent = "Staff Pass • " + todayLabel;
+      const pill = document.getElementById("windowPill");
+      if (!info) return;
+      pill.textContent = info.label;
+      pill.className = "window-pill";
+      if (info.mode === "LATE") pill.classList.add("late");
+      else if (info.mode === "CLOSED") pill.classList.add("closed");
+    }
+
+    async function handleLookup(e) {
+      e.preventDefault();
+      const query = document.getElementById("lookupInput").value.trim();
+      if (!query) return;
+      const loader = document.getElementById("portalLoader");
+      const alertBox = document.getElementById("alertBox");
+      alertBox.classList.add("hidden");
+      document.getElementById("profileSection").classList.add("hidden");
+      document.getElementById("loaderText").textContent = "Finding your pass...";
+      loader.classList.remove("hidden");
+      try {
+        const res = await callApi({ action: "staffLookup", query });
+        loader.classList.add("hidden");
+        applyWindowInfo(res.windowInfo, res.todayLabel);
+        if (!res.found) {
+          alertBox.textContent = res.message || "Staff record not found.";
+          alertBox.classList.remove("hidden");
+          return;
+        }
+        renderProfile(res);
+      } catch (err) {
+        loader.classList.add("hidden");
+        alertBox.textContent = "Could not connect to server: " + err.message;
+        alertBox.classList.remove("hidden");
+      }
+    }
+
+    function renderProfile(res) {
+      document.getElementById("staffName").textContent = res.profile.fullName;
+      document.getElementById("staffIdChip").textContent = res.profile.id;
+      document.getElementById("todayStatusText").textContent =
+        "Today (" + res.todayLabel + "): " + res.todayStatus + (res.todayTime !== "—" ? " at " + res.todayTime : "");
+      document.getElementById("statSessions").textContent = res.totalSessions;
+      document.getElementById("statLates").textContent = res.lateCount;
+      document.getElementById("statLast").textContent = res.lastAttended;
+      currentLink = res.prefilledCheckInLink;
+      document.getElementById("checkInLinkBtn").href = res.prefilledCheckInLink;
+      document.getElementById("lateLinkBtn").href = res.prefilledLateLink;
+      document.getElementById("qrImg").src = res.qrCodeUrl;
+
+      const tbody = document.getElementById("historyBody");
+      const logs = res.recentLogs || [];
+      tbody.innerHTML = logs.length
+        ? logs.map(l => `<tr><td>${l.date}</td><td class="mono">${l.time}</td><td><span class="badge ${l.status === "Late" ? "badge-late" : "badge-ontime"}">${l.status}</span></td></tr>`).join("")
+        : `<tr><td colspan="3" style="text-align:center;color:var(--muted);">No check-ins recorded yet.</td></tr>`;
+      document.getElementById("profileSection").classList.remove("hidden");
+    }
+
+    function copyLink() {
+      if (currentLink && navigator.clipboard) {
+        navigator.clipboard.writeText(currentLink);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const res = await callApi({ action: "staffLookup", query: "" });
+        applyWindowInfo(res.windowInfo, res.todayLabel);
+      } catch (e) {}
+      document.getElementById("portalLoader").classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
 
