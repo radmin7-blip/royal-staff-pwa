@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#5e2d88" />
+  <meta name="theme-color" content="#180b29" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Royal Assembly — Staff Pass</title>
@@ -14,122 +14,438 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f5fb; --surface: #ffffff; --subtle: #faf8fd;
-      --plum-dark: #180b29; --purple: #5e2d88; --purple-dark: #482069;
-      --purple-mid: #743aa6; --purple-soft: #f2ebfa;
-      --gold: #c9ae4e; --gold-bright: #dfc463; --gold-soft: #fdf9ea;
-      --border: #e7e0f0; --text: #1a0e29; --muted: #675b7a;
-      --emerald-bg: #ecfdf5; --emerald-text: #047857;
-      --amber-bg: #fffbeb; --amber-text: #b45309;
-      --rose-bg: #fff1f2; --rose-text: #be123c;
-      --radius: 16px;
-      --shadow: 0 12px 26px -8px rgba(45, 18, 75, 0.1), 0 4px 10px -2px rgba(24, 11, 41, 0.04);
+      --bg: #12081f;
+      --bg-grad: radial-gradient(circle at top, #2c1348 0%, #180b29 52%, #10071c 100%);
+      --surface: rgba(34, 16, 56, 0.88);
+      --surface-strong: #23103b;
+      --subtle: rgba(255, 255, 255, 0.04);
+      --plum-dark: #180b29;
+      --purple: #5e2d88;
+      --purple-mid: #7d3fb5;
+      --gold: #c9ae4e;
+      --gold-bright: #e4ca6c;
+      --border: rgba(201, 174, 78, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --text: #f8f5fc;
+      --muted: #c2b4d6;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-text: #6ee7b7;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
+      --rose-bg: rgba(244, 63, 94, 0.18);
+      --rose-text: #fda4af;
+      --radius: 20px;
+      --shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55);
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+    }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
-    .site-header { background: rgba(255,255,255,0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .header-inner { max-width: 960px; margin: 0 auto; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo-circle { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+
+    /* Header & Hamburger */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 9, 36, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .menu-btn:active { transform: scale(0.96); }
+    .hamburger { display: grid; gap: 4px; width: 18px; }
+    .hamburger span { display: block; height: 2px; border-radius: 999px; background: currentColor; }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
     .logo-circle img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-    .brand-name { font-size: 14.5px; font-weight: 700; }
-    .brand-tag { font-size: 11.5px; color: var(--muted); }
-    .window-pill { font-size: 11.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--purple-soft); color: var(--purple); }
-    .window-pill.late { background: var(--gold-soft); color: #8c6d12; }
-    .window-pill.closed { background: var(--rose-bg); color: var(--rose-text); }
-    .container { max-width: 960px; margin: 0 auto; padding: 22px 18px 48px; }
-    .lookup-card { background: linear-gradient(125deg, var(--plum-dark) 0%, var(--purple-dark) 52%, var(--purple) 100%); color: #fff; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; border-bottom: 3px solid var(--gold); }
-    .lookup-card h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
-    .lookup-card p { margin: 0 0 18px; font-size: 13.5px; color: #ede2fa; }
-    .lookup-form { display: flex; gap: 10px; flex-wrap: wrap; }
-    .lookup-input { flex: 1; min-width: 210px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(223,196,99,0.45); font-size: 14px; outline: none; }
-    .btn { font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 11px 18px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    .btn-gold { background: var(--gold); color: var(--plum-dark); font-weight: 700; }
-    .btn-primary { background: linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%); color: #fff; }
-    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
-    .profile-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; }
-    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
-    .mini-stat { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .mini-stat-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .mini-stat-val { font-size: 20px; font-weight: 800; color: var(--purple); margin-top: 4px; }
-    .qr-frame { width: 200px; height: 200px; margin: 12px auto; padding: 10px; border: 2px solid var(--gold); border-radius: 14px; background: #fff; }
+    .brand-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-tag { font-size: 11px; color: var(--muted); }
+
+    .window-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(125, 63, 181, 0.28);
+      color: #e9d5ff;
+      border: 1px solid rgba(201, 174, 78, 0.35);
+      white-space: nowrap;
+    }
+    .window-pill.late { background: var(--amber-bg); color: var(--amber-text); border-color: rgba(252, 211, 77, 0.35); }
+    .window-pill.closed { background: var(--rose-bg); color: var(--rose-text); border-color: rgba(253, 164, 175, 0.35); }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 16, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      background: #1a0c2d;
+      border-right: 1px solid var(--border);
+      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 200ms ease;
+    }
+    .drawer.closed { transform: translateX(-104%); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .drawer-title { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-bright); }
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: rgba(201, 174, 78, 0.12);
+      border-color: var(--border);
+      color: #fff;
+    }
+    .drawer-spacer { flex: 1; }
+
+    /* Main Layout */
+    .container { max-width: 920px; margin: 0 auto; padding: 24px 18px 56px; }
+
+    /* Login Card */
+    .login-wrap { max-width: 480px; margin: 28px auto 0; }
+    .login-card {
+      background: linear-gradient(160deg, rgba(44, 19, 72, 0.92), rgba(24, 11, 41, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(201, 174, 78, 0.12);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .login-card h1 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+    .login-card p { margin: 0 0 20px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .login-form { display: grid; gap: 12px; }
+    .lookup-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(201, 174, 78, 0.4);
+      background: rgba(14, 6, 26, 0.78);
+      color: #fff;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .lookup-input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(201, 174, 78, 0.16); }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .pass-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .id-chip {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: rgba(201, 174, 78, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .mini-stat {
+      background: rgba(16, 7, 28, 0.6);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .mini-stat-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .mini-stat-val { font-size: 21px; font-weight: 800; color: var(--gold-bright); margin-top: 5px; }
+
+    .actions-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--plum-dark); }
+    .btn-primary { background: linear-gradient(135deg, var(--purple-mid), var(--purple)); color: #fff; border-color: rgba(201, 174, 78, 0.35); flex: 1; min-width: 180px; }
+    .btn-outline { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--border); flex: 1; min-width: 140px; }
+
+    .qr-card { max-width: 420px; margin: 0 auto 18px; text-align: center; }
+    .qr-frame {
+      width: 220px;
+      height: 220px;
+      margin: 14px auto 18px;
+      padding: 12px;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
     .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
-    .loader-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 20px; text-align: center; margin-bottom: 18px; }
-    .loader-thumb-wrap { width: 76px; height: 76px; margin: 0 auto 12px; position: relative; display: grid; place-items: center; }
-    .loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ece3f7; border-top-color: var(--purple); border-right-color: var(--gold); animation: spin 0.9s linear infinite; }
+
+    .loader-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      margin: 24px auto;
+      max-width: 440px;
+    }
+    .loader-thumb-wrap { width: 76px; height: 76px; margin: 0 auto 14px; position: relative; display: grid; place-items: center; }
+    .loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,0.12); border-top-color: var(--gold-bright); border-right-color: var(--purple-mid); animation: spin 0.9s linear infinite; }
     .loader-thumb { width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); overflow: hidden; display: grid; place-items: center; }
     .loader-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .alert-box { background: #fff; border: 1px solid var(--rose-text); color: var(--rose-text); padding: 14px 16px; border-radius: 12px; font-size: 13.5px; margin-bottom: 16px; }
+
+    .alert-box {
+      max-width: 480px;
+      margin: 0 auto 16px;
+      background: var(--rose-bg);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      color: var(--rose-text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+    }
+
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); }
-    td { padding: 11px 10px; border-bottom: 1px solid #f1ecf7; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border-soft); }
+    td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .badge-ontime { background: var(--emerald-bg); color: var(--emerald-text); }
     .badge-late { background: var(--amber-bg); color: var(--amber-text); }
-    @media (max-width: 780px) { .profile-grid { grid-template-columns: 1fr; } .mini-stats { grid-template-columns: 1fr; } }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #180b29;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 80;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (max-width: 680px) {
+      .mini-stats { grid-template-columns: 1fr; }
+      .brand-name { max-width: 170px; }
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand">
-        <div class="logo-circle"><img src="https://lh3.googleusercontent.com/d/1OC3tRrK3e4o6FGhTJEYttGxOyjozqcXd=w400" alt="Royal Assembly" /></div>
-        <div>
-          <div class="brand-name">Royal Assembly Ministries International</div>
-          <div id="todayDateLabel" class="brand-tag">Staff Attendance Pass</div>
+      <div class="header-left">
+        <button type="button" class="menu-btn" aria-label="Open menu" onclick="toggleDrawer(true)">
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </button>
+        <div class="brand">
+          <div class="logo-circle">
+            <img src="./icons/logo.png" alt="Royal Assembly" onerror="this.src='https://lh3.googleusercontent.com/d/1OC3tRrK3e4o6FGhTJEYttGxOyjozqcXd=w400'" />
+          </div>
+          <div>
+            <div class="brand-name">Royal Assembly</div>
+            <div id="todayDateLabel" class="brand-tag">Staff Pass</div>
+          </div>
         </div>
       </div>
-      <div id="windowPill" class="window-pill">Checking window...</div>
+      <div id="windowPill" class="window-pill">Checking...</div>
     </div>
   </header>
 
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
+  <aside id="sideDrawer" class="drawer closed" aria-label="Staff navigation">
+    <div class="drawer-head">
+      <span class="drawer-title">Pass Menu</span>
+      <button type="button" class="drawer-close" aria-label="Close menu" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button type="button" class="nav-item active" data-view="overview" onclick="switchView('overview')">Overview &amp; Links</button>
+    <button type="button" class="nav-item" data-view="qr" onclick="switchView('qr')">Personal QR Pass</button>
+    <button type="button" class="nav-item" data-view="history" onclick="switchView('history')">Check-In History</button>
+    <button type="button" class="nav-item" onclick="copyLink(); toggleDrawer(false);">Copy Pre-Filled Link</button>
+    <div class="drawer-spacer"></div>
+    <button type="button" class="nav-item" onclick="signOut()">Switch Staff / Sign Out</button>
+  </aside>
+
   <main class="container">
-    <section class="lookup-card">
-      <h1>Staff Check-In &amp; QR Pass</h1>
-      <p>Enter your Staff ID (e.g., JD-001) or registered email address to view your QR pass and today's attendance.</p>
-      <form class="lookup-form" onsubmit="handleLookup(event)">
-        <input id="lookupInput" type="text" class="lookup-input" placeholder="Staff ID or email..." required />
-        <button id="lookupBtn" type="submit" class="btn btn-gold">Find My Pass</button>
-      </form>
+    <section id="loginSection" class="login-wrap">
+      <div class="login-card">
+        <div class="login-badge">Executive Staff Access</div>
+        <h1>Staff Sign In</h1>
+        <p>Enter your Staff ID (e.g., JD-001) or registered email to unlock your pass dashboard.</p>
+        <form class="login-form" onsubmit="handleLookup(event)">
+          <input id="lookupInput" type="text" class="lookup-input" placeholder="Staff ID or email..." required autocomplete="username" />
+          <button id="lookupBtn" type="submit" class="btn btn-gold">Unlock My Pass</button>
+        </form>
+      </div>
     </section>
 
-    <div id="portalLoader" class="loader-box">
+    <div id="portalLoader" class="loader-box hidden">
       <div class="loader-thumb-wrap">
         <div class="loader-ring"></div>
-        <div class="loader-thumb"><img src="https://lh3.googleusercontent.com/d/1OC3tRrK3e4o6FGhTJEYttGxOyjozqcXd=w400" alt="Loading" /></div>
+        <div class="loader-thumb">
+          <img src="./icons/logo.png" alt="Loading" onerror="this.src='https://lh3.googleusercontent.com/d/1OC3tRrK3e4o6FGhTJEYttGxOyjozqcXd=w400'" />
+        </div>
       </div>
       <div id="loaderText" style="font-size:13px;color:var(--muted);">Connecting to Royal Assembly...</div>
     </div>
 
     <div id="alertBox" class="alert-box hidden"></div>
 
-    <section id="profileSection" class="hidden">
-      <div class="profile-grid">
-        <div class="card">
-          <h2 id="staffName" style="margin:0 0 6px;"></h2>
-          <div id="staffIdChip" class="mono" style="display:inline-block;padding:4px 10px;border-radius:8px;background:var(--purple-soft);color:var(--purple);font-weight:700;font-size:12.5px;"></div>
-          <div id="todayStatusText" style="margin-top:12px;font-size:13.5px;color:var(--muted);"></div>
-          <div class="mini-stats">
-            <div class="mini-stat"><div class="mini-stat-label">Sessions</div><div id="statSessions" class="mini-stat-val mono">0</div></div>
-            <div class="mini-stat"><div class="mini-stat-label">Lates</div><div id="statLates" class="mini-stat-val mono" style="color:#b45309;">0</div></div>
-            <div class="mini-stat"><div class="mini-stat-label">Last Seen</div><div id="statLast" class="mini-stat-val" style="font-size:14px;">Never</div></div>
+    <section id="dashboardSection" class="hidden">
+      <div id="view-overview" class="card">
+        <div class="pass-banner">
+          <div>
+            <h2 id="staffName" style="margin:0 0 8px;font-size:22px;font-weight:800;"></h2>
+            <span id="staffIdChip" class="id-chip mono"></span>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a id="checkInLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Open Check-In Form</a>
-            <a id="lateLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Late Form</a>
-          </div>
+          <div id="todayStatusText" style="font-size:13px;color:var(--muted);text-align:right;"></div>
         </div>
-        <div class="card" style="text-align:center;">
-          <h3 style="margin:0 0 4px;">Personal QR Code</h3>
-          <div class="qr-frame"><img id="qrImg" src="" alt="QR Code" /></div>
-          <button type="button" class="btn btn-outline" style="width:100%;" onclick="copyLink()">Copy Pre-Filled Link</button>
+
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-label">Sessions</div><div id="statSessions" class="mini-stat-val mono">0</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Lates</div><div id="statLates" class="mini-stat-val mono" style="color:var(--amber-text);">0</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Last Seen</div><div id="statLast" class="mini-stat-val" style="font-size:15px;">Never</div></div>
+        </div>
+
+        <div class="actions-row">
+          <a id="checkInLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Open Check-In Form</a>
+          <a id="lateLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Late Form</a>
         </div>
       </div>
-      <div class="card">
+
+      <div id="view-qr" class="card qr-card hidden">
+        <h3 style="margin:0 0 4px;">Personal QR Code</h3>
+        <div style="font-size:12.5px;color:var(--muted);">Present at check-in desk</div>
+        <div class="qr-frame"><img id="qrImg" src="" alt="QR Code" /></div>
+        <button type="button" class="btn btn-gold" style="width:100%;" onclick="copyLink()">Copy Pre-Filled Link</button>
+      </div>
+
+      <div id="view-history" class="card hidden">
         <h3 style="margin:0 0 12px;">Recent Check-In History</h3>
         <div style="overflow-x:auto;">
           <table>
@@ -143,10 +459,36 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbx3CSJJP0FbxF4yBlKD54iYw3bfkaFECVSqyfSOAj43oR7GsBc-mEoTkccUJHFe8VcyYw/exec";
+    const STORAGE_KEY = "royal_staff_last_query";
     let currentLink = "";
+    let activeView = "overview";
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    function showToast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("sideDrawer").classList.toggle("closed", !open);
+      document.getElementById("drawerBackdrop").classList.toggle("hidden", !open);
+    }
+
+    function switchView(view) {
+      activeView = view;
+      ["overview", "qr", "history"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+      });
+      document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      toggleDrawer(false);
     }
 
     async function callApi(payload) {
@@ -155,11 +497,12 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
+      if (!res.ok) throw new Error("Server returned " + res.status);
       return res.json();
     }
 
     function applyWindowInfo(info, todayLabel) {
-      if (todayLabel) document.getElementById("todayDateLabel").textContent = "Staff Pass • " + todayLabel;
+      if (todayLabel) document.getElementById("todayDateLabel").textContent = "Pass • " + todayLabel;
       const pill = document.getElementById("windowPill");
       if (!info) return;
       pill.textContent = info.label;
@@ -168,26 +511,31 @@
       else if (info.mode === "CLOSED") pill.classList.add("closed");
     }
 
-    async function handleLookup(e) {
-      e.preventDefault();
-      const query = document.getElementById("lookupInput").value.trim();
-      if (!query) return;
+    async function runLookup(query, silent = false) {
       const loader = document.getElementById("portalLoader");
       const alertBox = document.getElementById("alertBox");
       alertBox.classList.add("hidden");
-      document.getElementById("profileSection").classList.add("hidden");
-      document.getElementById("loaderText").textContent = "Finding your pass...";
-      loader.classList.remove("hidden");
+      if (!silent) {
+        document.getElementById("loaderText").textContent = "Unlocking your pass...";
+        loader.classList.remove("hidden");
+      }
       try {
         const res = await callApi({ action: "staffLookup", query });
         loader.classList.add("hidden");
         applyWindowInfo(res.windowInfo, res.todayLabel);
         if (!res.found) {
+          localStorage.removeItem(STORAGE_KEY);
+          document.getElementById("dashboardSection").classList.add("hidden");
+          document.getElementById("loginSection").classList.remove("hidden");
           alertBox.textContent = res.message || "Staff record not found.";
           alertBox.classList.remove("hidden");
           return;
         }
+        localStorage.setItem(STORAGE_KEY, query);
         renderProfile(res);
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("dashboardSection").classList.remove("hidden");
+        switchView(activeView);
       } catch (err) {
         loader.classList.add("hidden");
         alertBox.textContent = "Could not connect to server: " + err.message;
@@ -195,11 +543,18 @@
       }
     }
 
+    async function handleLookup(e) {
+      e.preventDefault();
+      const query = document.getElementById("lookupInput").value.trim();
+      if (!query) return;
+      await runLookup(query, false);
+    }
+
     function renderProfile(res) {
       document.getElementById("staffName").textContent = res.profile.fullName;
       document.getElementById("staffIdChip").textContent = res.profile.id;
       document.getElementById("todayStatusText").textContent =
-        "Today (" + res.todayLabel + "): " + res.todayStatus + (res.todayTime !== "—" ? " at " + res.todayTime : "");
+        "Today: " + res.todayStatus + (res.todayTime !== "—" ? " • " + res.todayTime : "");
       document.getElementById("statSessions").textContent = res.totalSessions;
       document.getElementById("statLates").textContent = res.lateCount;
       document.getElementById("statLast").textContent = res.lastAttended;
@@ -213,21 +568,37 @@
       tbody.innerHTML = logs.length
         ? logs.map(l => `<tr><td>${l.date}</td><td class="mono">${l.time}</td><td><span class="badge ${l.status === "Late" ? "badge-late" : "badge-ontime"}">${l.status}</span></td></tr>`).join("")
         : `<tr><td colspan="3" style="text-align:center;color:var(--muted);">No check-ins recorded yet.</td></tr>`;
-      document.getElementById("profileSection").classList.remove("hidden");
     }
 
-    function copyLink() {
-      if (currentLink && navigator.clipboard) {
-        navigator.clipboard.writeText(currentLink);
+    function signOut() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("lookupInput").value = "";
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      toggleDrawer(false);
+    }
+
+    async function copyLink() {
+      if (!currentLink) return showToast("No pass link loaded yet");
+      try {
+        await navigator.clipboard.writeText(currentLink);
+        showToast("Pre-filled check-in link copied");
+      } catch {
+        showToast("Copy failed — use Open Check-In Form");
       }
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        document.getElementById("lookupInput").value = saved;
+        await runLookup(saved, false);
+        return;
+      }
       try {
         const res = await callApi({ action: "staffLookup", query: "" });
         applyWindowInfo(res.windowInfo, res.todayLabel);
       } catch (e) {}
-      document.getElementById("portalLoader").classList.add("hidden");
     });
   </script>
 </body>
