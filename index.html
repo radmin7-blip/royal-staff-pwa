@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -13,28 +13,81 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
+    :root,
+    :root[data-theme="dark"] {
       --bg: #12081f;
       --bg-grad: radial-gradient(circle at top, #2c1348 0%, #180b29 52%, #10071c 100%);
       --surface: rgba(34, 16, 56, 0.9);
+      --surface-elevated: rgba(44, 19, 72, 0.94);
+      --drawer-bg: #1a0c2d;
+      --input-bg: rgba(14, 6, 26, 0.82);
+      --stat-bg: rgba(16, 7, 28, 0.62);
       --subtle: rgba(255, 255, 255, 0.04);
+      --header-bg: rgba(20, 9, 36, 0.9);
       --plum-dark: #180b29;
       --purple: #5e2d88;
       --purple-mid: #7d3fb5;
       --gold: #c9ae4e;
       --gold-bright: #e4ca6c;
-      --border: rgba(201, 174, 78, 0.24);
+      --border: rgba(201, 174, 78, 0.26);
       --border-soft: rgba(255, 255, 255, 0.1);
       --text: #f8f5fc;
       --muted: #c2b4d6;
+      --pill-bg: rgba(125, 63, 181, 0.28);
+      --pill-text: #e9d5ff;
+      --row-border: rgba(255, 255, 255, 0.06);
       --emerald-bg: rgba(16, 185, 129, 0.16);
       --emerald-text: #6ee7b7;
       --amber-bg: rgba(245, 158, 11, 0.16);
       --amber-text: #fcd34d;
       --rose-bg: rgba(244, 63, 94, 0.18);
       --rose-text: #fda4af;
-      --radius: 22px;
       --shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.58);
+      --toggle-well-bg: #180b29;
+      --toggle-well-border: rgba(228, 202, 108, 0.55);
+      --toggle-well-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.35);
+      --celestial-color: #f6dc7a;
+      --ray-color: #e4ca6c;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #ffffff;
+      --bg-grad: #ffffff;
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --drawer-bg: #ffffff;
+      --input-bg: #faf8fd;
+      --stat-bg: #faf8fd;
+      --subtle: #f6f2fb;
+      --header-bg: rgba(255, 255, 255, 0.94);
+      --plum-dark: #180b29;
+      --purple: #5e2d88;
+      --purple-mid: #743aa6;
+      --gold: #c9ae4e;
+      --gold-bright: #9c7d1c;
+      --border: rgba(94, 45, 136, 0.18);
+      --border-soft: #e9e2f2;
+      --text: #180b29;
+      --muted: #5d4f73;
+      --pill-bg: #f3ecfc;
+      --pill-text: #5e2d88;
+      --row-border: #efeaf6;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #047857;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --rose-bg: #fff1f2;
+      --rose-text: #be123c;
+      --shadow: 0 14px 30px -12px rgba(24, 11, 41, 0.12), 0 4px 12px -4px rgba(94, 45, 136, 0.06);
+      --toggle-well-bg: #ffffff;
+      --toggle-well-border: rgba(94, 45, 136, 0.28);
+      --toggle-well-shadow: inset 0 0 0 1px rgba(201, 174, 78, 0.35), 0 6px 16px rgba(24, 11, 41, 0.1);
+      --celestial-color: #c99b16;
+      --ray-color: #b48408;
+    }
+
+    :root {
+      --radius: 22px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
@@ -46,9 +99,11 @@
       margin: 0;
       min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background: var(--bg-grad);
+      background: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--text);
       overscroll-behavior-y: none;
+      transition: background-color 280ms ease, color 240ms ease;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .hidden { display: none !important; }
@@ -59,9 +114,10 @@
       top: 0;
       z-index: 30;
       padding-top: var(--safe-top);
-      background: rgba(20, 9, 36, 0.9);
+      background: var(--header-bg);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
+      transition: background-color 260ms ease, border-color 260ms ease;
     }
     .header-inner {
       max-width: 1120px;
@@ -73,6 +129,8 @@
       gap: 12px;
     }
     .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
     .menu-btn {
       width: 44px;
       height: 44px;
@@ -85,11 +143,85 @@
       cursor: pointer;
       flex-shrink: 0;
       user-select: none;
-      transition: transform 140ms ease;
+      transition: transform 140ms ease, background-color 240ms ease, border-color 240ms ease;
     }
     .menu-btn:active { transform: scale(0.95); }
     .hamburger { display: grid; gap: 4.5px; width: 18px; }
     .hamburger span { display: block; height: 2px; border-radius: 999px; background: currentColor; }
+
+    /* Top-Right Animated Moon <-> Sun Theme Toggle */
+    .theme-btn {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid var(--toggle-well-border);
+      background: var(--toggle-well-bg);
+      box-shadow: var(--toggle-well-shadow);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      overflow: hidden;
+      transition:
+        background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 160ms ease;
+    }
+    .theme-btn:hover { transform: translateY(-1px); }
+    .theme-btn:active { transform: scale(0.93); }
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .theme-icon-bg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 25%, #37195c, #180b29 72%);
+      transition: background 450ms ease;
+    }
+    :root[data-theme="light"] .theme-icon-bg {
+      background: radial-gradient(circle at 30% 25%, #ffffff, #f8f2dc 82%);
+    }
+
+    .celestial-svg {
+      width: 24px;
+      height: 24px;
+      overflow: visible;
+      transition: transform 550ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .celestial-rays {
+      transform-origin: 12px 12px;
+      transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease;
+    }
+    .celestial-core {
+      transform-origin: 12px 12px;
+      fill: var(--celestial-color);
+      transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 360ms ease;
+    }
+    .celestial-bite {
+      fill: var(--toggle-well-bg);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), fill 420ms ease, opacity 280ms ease;
+    }
+
+    /* Dark mode = Moon state */
+    :root[data-theme="dark"] .celestial-svg { transform: rotate(-18deg); }
+    :root[data-theme="dark"] .celestial-core { transform: scale(1.06); }
+    :root[data-theme="dark"] .celestial-bite { transform: translate(7px, -5px) scale(1); opacity: 1; }
+    :root[data-theme="dark"] .celestial-rays { transform: scale(0.25) rotate(-90deg); opacity: 0; }
+
+    /* Light mode = Sun state */
+    :root[data-theme="light"] .celestial-svg { transform: rotate(0deg); }
+    :root[data-theme="light"] .celestial-core { transform: scale(0.72); }
+    :root[data-theme="light"] .celestial-bite { transform: translate(20px, -16px) scale(0); opacity: 0; }
+    :root[data-theme="light"] .celestial-rays { transform: scale(1) rotate(0deg); opacity: 1; }
 
     .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .logo-circle {
@@ -110,19 +242,20 @@
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(125, 63, 181, 0.28);
-      color: #e9d5ff;
-      border: 1px solid rgba(201, 174, 78, 0.35);
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--border);
       white-space: nowrap;
+      transition: background-color 260ms ease, color 260ms ease;
     }
-    .window-pill.late { background: var(--amber-bg); color: var(--amber-text); border-color: rgba(252, 211, 77, 0.35); }
-    .window-pill.closed { background: var(--rose-bg); color: var(--rose-text); border-color: rgba(253, 164, 175, 0.35); }
+    .window-pill.late { background: var(--amber-bg); color: var(--amber-text); border-color: rgba(245, 158, 11, 0.35); }
+    .window-pill.closed { background: var(--rose-bg); color: var(--rose-text); border-color: rgba(244, 63, 94, 0.35); }
 
     /* Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 3, 16, 0.72);
+      background: rgba(8, 3, 16, 0.62);
       backdrop-filter: blur(4px);
       z-index: 40;
     }
@@ -133,14 +266,14 @@
       bottom: 0;
       width: min(320px, 84vw);
       padding: calc(20px + var(--safe-top)) 16px calc(20px + var(--safe-bottom)) calc(16px + var(--safe-left));
-      background: #1a0c2d;
+      background: var(--drawer-bg);
       border-right: 1px solid var(--border);
-      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.35);
       z-index: 50;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: transform 200ms ease;
+      transition: transform 200ms ease, background-color 260ms ease;
     }
     .drawer.closed { transform: translateX(-104%); }
     .drawer-head {
@@ -179,7 +312,7 @@
     .nav-item:hover, .nav-item.active {
       background: rgba(201, 174, 78, 0.14);
       border-color: var(--border);
-      color: #fff;
+      color: var(--text);
     }
     .drawer-spacer { flex: 1; }
 
@@ -199,13 +332,14 @@
     .login-card {
       width: 100%;
       max-width: 480px;
-      background: linear-gradient(160deg, rgba(44, 19, 72, 0.94), rgba(24, 11, 41, 0.97));
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 32px 26px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
+      transition: background-color 280ms ease, border-color 280ms ease;
     }
     .login-card::after {
       content: "";
@@ -235,13 +369,14 @@
       min-height: 48px;
       padding: 13px 16px;
       border-radius: 13px;
-      border: 1px solid rgba(201, 174, 78, 0.42);
-      background: rgba(14, 6, 26, 0.8);
-      color: #fff;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
       font-size: 15px;
       outline: none;
+      transition: background-color 260ms ease, border-color 200ms ease;
     }
-    .lookup-input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(201, 174, 78, 0.18); }
+    .lookup-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 174, 78, 0.18); }
 
     /* Dashboard & Tablet Split Layout */
     .dash-grid {
@@ -268,6 +403,7 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
+      transition: background-color 280ms ease, border-color 280ms ease;
     }
     .pass-banner {
       display: flex;
@@ -290,13 +426,15 @@
     }
     .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
     .mini-stat {
-      background: rgba(16, 7, 28, 0.62);
+      background: var(--stat-bg);
       border: 1px solid var(--border-soft);
       border-radius: 15px;
       padding: 15px;
+      transition: background-color 260ms ease;
     }
     .mini-stat-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .mini-stat-val { font-size: 22px; font-weight: 800; color: var(--gold-bright); margin-top: 5px; }
+    .mini-stat-val { font-size: 22px; font-weight: 800; color: var(--purple); margin-top: 5px; }
+    :root[data-theme="dark"] .mini-stat-val { color: var(--gold-bright); }
 
     .actions-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
@@ -316,9 +454,9 @@
       transition: transform 140ms ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--plum-dark); }
+    .btn-gold { background: linear-gradient(135deg, #e4ca6c, var(--gold)); color: var(--plum-dark); }
     .btn-primary { background: linear-gradient(135deg, var(--purple-mid), var(--purple)); color: #fff; border-color: rgba(201, 174, 78, 0.35); flex: 1; min-width: 190px; }
-    .btn-outline { background: rgba(255, 255, 255, 0.05); color: var(--text); border-color: var(--border); flex: 1; min-width: 140px; }
+    .btn-outline { background: var(--subtle); color: var(--text); border-color: var(--border); flex: 1; min-width: 140px; }
 
     .qr-card { text-align: center; }
     .qr-frame {
@@ -329,7 +467,7 @@
       border: 2px solid var(--gold);
       border-radius: 20px;
       background: #fff;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 12px 30px rgba(24, 11, 41, 0.16);
     }
     .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -343,7 +481,7 @@
       max-width: 440px;
     }
     .loader-thumb-wrap { width: 76px; height: 76px; margin: 0 auto 14px; position: relative; display: grid; place-items: center; }
-    .loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,0.12); border-top-color: var(--gold-bright); border-right-color: var(--purple-mid); animation: spin 0.9s linear infinite; }
+    .loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--border-soft); border-top-color: var(--gold); border-right-color: var(--purple-mid); animation: spin 0.9s linear infinite; }
     .loader-thumb { width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 2px solid var(--gold); overflow: hidden; display: grid; place-items: center; }
     .loader-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -352,7 +490,7 @@
       max-width: 480px;
       margin: 0 auto 16px;
       background: var(--rose-bg);
-      border: 1px solid rgba(253, 164, 175, 0.45);
+      border: 1px solid rgba(244, 63, 94, 0.35);
       color: var(--rose-text);
       padding: 14px 16px;
       border-radius: 14px;
@@ -361,7 +499,7 @@
 
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { text-align: left; font-size: 11px; text-transform: uppercase; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border-soft); }
-    td { padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    td { padding: 12px 10px; border-bottom: 1px solid var(--row-border); }
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .badge-ontime { background: var(--emerald-bg); color: var(--emerald-text); }
     .badge-late { background: var(--amber-bg); color: var(--amber-text); }
@@ -379,12 +517,13 @@
       font-size: 13px;
       font-weight: 700;
       z-index: 80;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
     @media (max-width: 620px) {
       .mini-stats { grid-template-columns: 1fr; }
-      .brand-name { max-width: 155px; }
+      .brand-name { max-width: 125px; }
+      .window-pill { display: none; }
       .card { padding: 18px; }
     }
   </style>
@@ -406,7 +545,36 @@
           </div>
         </div>
       </div>
-      <div id="windowPill" class="window-pill">Checking...</div>
+
+      <div class="header-right">
+        <div id="windowPill" class="window-pill">Checking...</div>
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="theme-btn"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle light / dark mode"
+          onclick="toggleTheme()"
+        >
+          <span class="theme-icon-bg">
+            <svg class="celestial-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <g class="celestial-rays" stroke="var(--ray-color)" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="1.8" x2="12" y2="4.4" />
+                <line x1="12" y1="19.6" x2="12" y2="22.2" />
+                <line x1="1.8" y1="12" x2="4.4" y2="12" />
+                <line x1="19.6" y1="12" x2="22.2" y2="12" />
+                <line x1="4.8" y1="4.8" x2="6.6" y2="6.6" />
+                <line x1="17.4" y1="17.4" x2="19.2" y2="19.2" />
+                <line x1="19.2" y1="4.8" x2="17.4" y2="6.6" />
+                <line x1="6.6" y1="17.4" x2="4.8" y2="19.2" />
+              </g>
+              <circle class="celestial-core" cx="12" cy="12" r="6.2" />
+              <circle class="celestial-bite" cx="12" cy="12" r="5.6" />
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -420,6 +588,7 @@
     <button type="button" class="nav-item" data-view="qr" onclick="switchView('qr')">Personal QR Pass</button>
     <button type="button" class="nav-item" data-view="history" onclick="switchView('history')">Check-In History</button>
     <button type="button" class="nav-item" onclick="copyLink(); toggleDrawer(false);">Copy Pre-Filled Link</button>
+    <button type="button" class="nav-item" onclick="toggleTheme(); toggleDrawer(false);">Toggle Light / Dark Mode</button>
     <div class="drawer-spacer"></div>
     <button type="button" class="nav-item" onclick="signOut()">Switch Staff / Sign Out</button>
   </aside>
@@ -493,11 +662,36 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbx3CSJJP0FbxF4yBlKD54iYw3bfkaFECVSqyfSOAj43oR7GsBc-mEoTkccUJHFe8VcyYw/exec";
     const STORAGE_KEY = "royal_staff_last_query";
+    const THEME_KEY = "royal_staff_theme";
     let currentLink = "";
     let activeView = "overview";
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    function applyTheme(theme) {
+      const normalized = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", normalized);
+      localStorage.setItem(THEME_KEY, normalized);
+
+      const btn = document.getElementById("themeToggleBtn");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(normalized === "light"));
+        btn.setAttribute(
+          "aria-label",
+          normalized === "light" ? "Switch to dark mode" : "Switch to light mode"
+        );
+      }
+      if (metaTheme) {
+        metaTheme.setAttribute("content", normalized === "light" ? "#ffffff" : "#180b29");
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
     }
 
     function showToast(msg) {
@@ -642,6 +836,8 @@
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         document.getElementById("lookupInput").value = saved;
@@ -656,4 +852,5 @@
   </script>
 </body>
 </html>
+
 
