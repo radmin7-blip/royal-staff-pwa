@@ -1,1 +1,14 @@
+{
+  "name": "Royal Assembly Staff Pass",
+  "short_name": "Staff Pass",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#180b29",
+  "theme_color": "#5e2d88",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
 
